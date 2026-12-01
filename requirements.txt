@@ -1,0 +1,9 @@
+openai
+click
+pydantic
+scapy
+pyyaml
+matplotlib
+pandas
+scipy
+python-dotenv

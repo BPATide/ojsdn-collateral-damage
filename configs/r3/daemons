@@ -1,0 +1,17 @@
+zebra=yes
+ospfd=yes
+bgpd=no
+isisd=no
+pimd=no
+ldpd=no
+nhrpd=no
+eigrpd=no
+ripd=no
+ripngd=no
+babeld=no
+sharpd=no
+pbrd=no
+bfd=no
+fabricd=no
+vrrpd=no
+pathd=no

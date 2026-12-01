@@ -1,0 +1,43 @@
+name: sdn-topic12-brownfield
+topology:
+  nodes:
+    r1:
+      kind: linux
+      image: frrouting/frr:9.1.0
+      startup-config: configs/r1/frr.conf
+    r2:
+      kind: linux
+      image: frrouting/frr:9.1.0
+      startup-config: configs/r2/frr.conf
+    r3:
+      kind: linux
+      image: frrouting/frr:9.1.0
+      startup-config: configs/r3/frr.conf
+    r4:
+      kind: linux
+      image: frrouting/frr:9.1.0
+      startup-config: configs/r4/frr.conf
+    tenant-a:
+      kind: linux
+      image: alpine:latest
+      binds:
+        - configs/tenant-a/init.sh:/init.sh
+      entrypoint: /init.sh
+    tenant-b:
+      kind: linux
+      image: alpine:latest
+      binds:
+        - configs/tenant-b/init.sh:/init.sh
+      entrypoint: /init.sh
+
+  links:
+    # Spine-Leaf Fabric
+    - endpoints: ["r1:eth1", "r3:eth1"]
+    - endpoints: ["r1:eth2", "r4:eth1"]
+    - endpoints: ["r2:eth1", "r3:eth2"]
+    - endpoints: ["r2:eth2", "r4:eth2"]
+    # Inter-Spine
+    - endpoints: ["r1:eth3", "r2:eth3"]
+    # Tenant attachments
+    - endpoints: ["r3:eth3", "tenant-a:eth1"]
+    - endpoints: ["r4:eth3", "tenant-b:eth1"]
